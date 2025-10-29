@@ -1,0 +1,12 @@
+.card {
+  border: 1px solid #e1e1e1;
+  padding:16px;
+  border-radius:8px;
+  text-align:left;
+}
+.card h2 { margin:0 0 8px 0; font-size:18px; }
+.time { color:#666; font-size:12px; margin-bottom:8px; }
+.main { display:flex; align-items:center; gap:16px; }
+.temp { font-size:48px; font-weight:700; }
+.desc { font-size:14px; color:#444; }
+.meta { margin-top:12px; font-size:14px; color:#333; display:flex; gap:12px; flex-wrap:wrap; }
