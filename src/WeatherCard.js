@@ -1,53 +1,32 @@
 import React from "react";
-import "./WeatherCard.css";
-function weatherCodeMap(code) {
-    if (code === 0) {
-        return "Clear sky";
-    } else if (code === 1 || code === 2 || code === 3) {
-        return "Mainly clear , partly cloudy ,and overcast";
-    } elsif(code === 45 || code === 48); {
-        return "Fog and depositing rime fog";
-    } elsif(code === 51 || code === 53 || code === 55); {
-        return "Drizzle: Light ,moderate ,and dense intensity";
-    } elsif(code === 56 || code === 57); {
-        return "Freezing Drizzle: Light and dense intensity";
-    } elsif(code === 61 || code === 63 || code === 65); {
-        return "Rain: Slight ,moderate and heavy intensity";
-    } elsif(code === 66 || code === 67); {
-        return "Freezing Rain: Light and heavy intensity";
-    } elsif(code === 71 || code === 73 || code === 75); {
-        return "Snow fall: Slight ,moderate and heavy intensity";
-    } elsif(code === 77); {
-        return "Snow grains";
-    } elsif(code === 80 || code === 81 || code === 82); {
-        return "Rain showers: Slight ,moderate and violent";
-    } elsif(code === 85 || code === 86); {
-        return "Snow showers slight and heavy";
-    } elsif(code === 95); {
-        return "Thunderstorm : Slight or moderate";
-    } elsif(code === 96 || code === 99); {
-        return "Thunderstorm with slight and heavy hail";
-    }
-    return "Unknown weather code";
-}
-export default function WeatherCard ({data}) {
-    const {place ,timezone ,current } = data;
-    const {temperature ,windspeed ,winddirection ,weathercode, time } = current;
-    return(
-    <div className="card">
-      <h2>{place}</h2>
-      <p className="time">As of: {new Date(time).toLocaleString()}</p>
+import { motion } from "framer-motion";
+import { WiDaySunny, WiCloud, WiRain, WiSnow, WiThunderstorm } from "react-icons/wi";
 
-      <div className="main">
-        <div className="temp">{Math.round(temperature)}°C</div>
-        <div className="desc">{weatherCodeMap(weathercode)}</div>
-      </div>
+const getIcon = (code) => {
+  if (code === 0) return <WiDaySunny size={64} className="text-yellow-400" />;
+  if (code >= 1 && code <= 3) return <WiCloud size={64} className="text-gray-200" />;
+  if (code >= 45 && code <= 67) return <WiRain size={64} className="text-blue-300" />;
+  if (code >= 71 && code <= 77) return <WiSnow size={64} className="text-blue-100" />;
+  if (code >= 95) return <WiThunderstorm size={64} className="text-yellow-200" />;
+  return <WiCloud size={64} className="text-gray-400" />;
+};
 
-      <div className="meta">
-        <div>Wind: {Math.round(windspeed)} km/h</div>
-        <div>Direction: {Math.round(winddirection)}°</div>
-        <div>Timezone: {timezone}</div>
-      </div>
-    </div>
+function WeatherCard({ data }) {
+  const { place, current } = data;
+  return (
+    <motion.div
+      className="mt-6 p-6 rounded-xl bg-white/20 backdrop-blur-lg shadow-xl flex flex-col items-center gap-3 text-center"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+    >
+      <h2 className="text-xl font-semibold">{place}</h2>
+      <div>{getIcon(current.weathercode)}</div>
+      <div className="text-5xl font-bold">{Math.round(current.temperature)}°C</div>
+      <p className="text-sm text-white/80">Wind: {current.windspeed} km/h</p>
+      <p className="text-xs text-white/60">Time: {current.time}</p>
+    </motion.div>
   );
 }
+
+export default WeatherCard;

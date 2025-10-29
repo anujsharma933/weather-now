@@ -1,12 +1,63 @@
+/* WeatherCard.css – Glassy & Elegant Cards */
+
 .card {
-  border: 1px solid #e1e1e1;
-  padding:16px;
-  border-radius:8px;
-  text-align:left;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 15px;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  color: #fff;
+  animation: fadeIn 0.6s ease-in-out;
 }
-.card h2 { margin:0 0 8px 0; font-size:18px; }
-.time { color:#666; font-size:12px; margin-bottom:8px; }
-.main { display:flex; align-items:center; gap:16px; }
-.temp { font-size:48px; font-weight:700; }
-.desc { font-size:14px; color:#444; }
-.meta { margin-top:12px; font-size:14px; color:#333; display:flex; gap:12px; flex-wrap:wrap; }
+
+.card h2 {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.card .temp {
+  font-size: 3rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.card .desc {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  text-transform: capitalize;
+}
+
+.meta {
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.meta div {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.icon {
+  width: 80px;
+  height: 80px;
+  margin: 10px auto;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
